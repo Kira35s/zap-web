@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e0e10">
+<title>Zap</title>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="header">
+  <a class="brand" href="#/home"><img src="/logo.png" alt=""><span>zap</span></a>
+  <nav id="tabs">
+    <a href="#/home" data-tab="home">Accueil</a>
+    <a href="#/live" data-tab="live">TV en direct</a>
+    <a href="#/guide" data-tab="guide">Guide</a>
+    <a href="#/movies" data-tab="movies">Films</a>
+    <a href="#/series" data-tab="series">Séries</a>
+    <a href="#/list" data-tab="list">Ma liste</a>
+  </nav>
+  <div class="header-end">
+    <label class="search" id="searchBox">
+      <i class="icon" style="--i:url(/icons/search.svg)"></i>
+      <input id="search" type="search" placeholder="Titres, chaînes…" autocomplete="off" spellcheck="false">
+    </label>
+    <a class="icon-button" href="#/settings" title="Réglages" data-tab="settings"><i class="icon" style="--i:url(/icons/menu.svg)"></i></a>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<div id="player" hidden>
+  <video id="video" playsinline></video>
+  <div class="osd" id="osd">
+    <div class="osd-top">
+      <button class="icon-button" id="pClose" title="Retour (Échap)"><i class="icon" style="--i:url(/icons/back.svg)"></i></button>
+      <div class="osd-title"><div id="pTitle"></div><div id="pSub" class="muted"></div></div>
+      <button class="icon-button" id="pFav" title="Ma liste"><i class="icon" style="--i:url(/icons/star-outline.svg)"></i></button>
+    </div>
+    <div class="osd-spinner" id="pSpin"><div class="spinner"></div></div>
+    <div class="osd-message" id="pMsg" hidden></div>
+    <div class="osd-bottom">
+      <div class="seek" id="pSeek"><div class="seek-track"><div class="seek-fill" id="pFill"></div><div class="seek-knob" id="pKnob"></div></div><div class="seek-tip" id="pTip" hidden></div></div>
+      <div class="live-bar" id="pLive" hidden><div class="seek-track"><div class="seek-fill" id="pLiveFill"></div></div></div>
+      <div class="osd-row">
+        <button class="icon-button" id="pPrev" title="Chaîne précédente (↑)"><i class="icon" style="--i:url(/icons/previous.svg)"></i></button>
+        <button class="icon-button" id="pBack" title="−10 s (←)"><i class="icon" style="--i:url(/icons/rewind.svg)"></i></button>
+        <button class="icon-button big" id="pPlay" title="Lecture/Pause (Espace)"><i class="icon" style="--i:url(/icons/pause.svg)"></i></button>
+        <button class="icon-button" id="pFwd" title="+30 s (→)"><i class="icon" style="--i:url(/icons/forward.svg)"></i></button>
+        <button class="icon-button" id="pNext" title="Chaîne suivante (↓)"><i class="icon" style="--i:url(/icons/next.svg)"></i></button>
+        <span class="time" id="pTime"></span>
+        <span class="spacer"></span>
+        <button class="chip" id="pNextEp" hidden>Épisode suivant</button>
+        <button class="chip" id="pAudio" hidden>Audio</button>
+        <button class="chip" id="pSubs" hidden>Sous-titres</button>
+        <input type="range" id="pVol" min="0" max="1" step="0.05" title="Volume (M = muet)">
+        <button class="icon-button" id="pFull" title="Plein écran (F)"><i class="icon" style="--i:url(/icons/expand.svg)"></i></button>
+      </div>
+    </div>
+    <div class="menu" id="pMenu" hidden></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

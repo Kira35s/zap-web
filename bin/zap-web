@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Start Zap Web (if it isn't running) and open it in the browser.
+#   zap-web          → http://localhost:8974
+#   zap-web --lan    → also reachable from the other devices of the network
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+port="${ZAP_PORT:-8974}"
+if ! curl -fs -o /dev/null "http://localhost:$port/api/status"; then
+  mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/zap-web"
+  nohup python3 "$here/server.py" --port "$port" "$@" \
+    >"${XDG_STATE_HOME:-$HOME/.local/state}/zap-web/server.log" 2>&1 &
+  for _ in $(seq 50); do curl -fs -o /dev/null "http://localhost:$port/api/status" && break; sleep 0.1; done
+fi
+xdg-open "http://localhost:$port" >/dev/null 2>&1 &
